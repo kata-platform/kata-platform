@@ -14,9 +14,12 @@ node_modules
 
 # Testing
 coverage
+.coverage
+*.coverage
 
 # Turbo
 .turbo
+**/.turbo
 
 # Vercel
 .vercel
@@ -36,3 +39,9 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Documentation
+docs/api
+
+# Claude (local settings and cache)
+.claude

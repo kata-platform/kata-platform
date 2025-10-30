@@ -1,0 +1,9 @@
+{
+  "name": "@kata/prettier-config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    ".": "./index.json"
+  },
+  "main": "./index.json"
+}

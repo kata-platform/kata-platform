@@ -1,135 +1,465 @@
-# Turborepo starter
+# Kata Monorepo
 
-This Turborepo starter is maintained by the Turborepo core team.
+A modern full-stack application built with Turborepo, featuring a NestJS backend and Expo mobile app with shared tRPC APIs.
 
-## Using this example
+## 🚀 Tech Stack
 
-Run the following command:
+### Build System
 
-```sh
-npx create-turbo@latest
-```
+- **Turborepo** 2.5 - High-performance build system for TypeScript/JavaScript monorepos
+- **pnpm** 9.0 - Fast, disk space efficient package manager
 
-## What's inside?
+### Applications
 
-This Turborepo includes the following packages/apps:
+#### Backend (`apps/backend`)
 
-### Apps and Packages
+- **NestJS** 11 - Progressive Node.js framework
+- **tRPC** - End-to-end typesafe APIs
+- **TypeScript** 5.9 - Strict mode with decorators support
+- **Jest** - Testing framework with ts-jest
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+#### Mobile (`apps/mobile`)
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+- **Expo** 54 - React Native development platform
+- **React** 19.1 + **React Native** 0.81
+- **Expo Router** 6 - File-based routing
+- **React Query** + **tRPC** - Type-safe data fetching
+- **TypeScript** 5.9 - Strict mode
 
-### Utilities
+### Shared Packages
 
-This Turborepo has some additional tools already setup for you:
+#### `packages/trpc`
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+- Shared tRPC router definitions
+- Type-safe client and server setup
+- Centralized API logic
 
-### Build
+#### `packages/eslint-config`
 
-To build all apps and packages, run the following command:
+- **Base Config** - Core ESLint rules with import ordering
+- **Node Config** - NestJS/Node.js optimized rules
+- **Expo Config** - React Native/Expo best practices
+- ESLint 9 (flat config) with TypeScript support
+- Automatic import sorting and organization
 
-```
-cd my-turborepo
+#### `packages/typescript-config`
 
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
+- **base.json** - Shared TypeScript configuration
+- **node.json** - Node.js/NestJS configuration
+- **expo.json** - React Native/Expo configuration
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
+#### `packages/prettier-config`
 
-You can build a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+- Consistent code formatting across the monorepo
+- 100 character line width
+- Single quotes, trailing commas, LF line endings
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
+## 📁 Project Structure
 
 ```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
+kata/
+├── apps/
+│   ├── backend/              # NestJS API server
+│   │   ├── src/
+│   │   │   ├── app.module.ts
+│   │   │   ├── main.ts
+│   │   │   └── todos/        # Example tRPC router
+│   │   ├── test/             # E2E tests
+│   │   ├── .env              # Environment variables
+│   │   └── package.json
+│   │
+│   └── mobile/               # Expo mobile app
+│       ├── app/              # File-based routing
+│       │   ├── _layout.tsx   # Root layout
+│       │   ├── index.tsx     # Home screen
+│       │   └── CreateTodo.tsx
+│       ├── .env              # Environment variables
+│       └── package.json
+│
+├── packages/
+│   ├── env/                  # Environment validation
+│   │   ├── src/
+│   │   │   ├── backend.ts    # Backend env schema
+│   │   │   ├── mobile.ts     # Mobile env schema
+│   │   │   └── index.ts      # Exports
+│   │   └── package.json
+│   │
+│   ├── eslint-config/        # Shared ESLint configs
+│   │   ├── base.js           # Base + import ordering
+│   │   ├── node.js           # NestJS/Node.js
+│   │   ├── expo.js           # React Native/Expo
+│   │   └── react-internal.js # React apps
+│   │
+│   ├── typescript-config/    # Shared TypeScript configs
+│   │   ├── base.json         # Common settings
+│   │   ├── node.json         # Node.js/NestJS
+│   │   └── expo.json         # React Native/Expo
+│   │
+│   ├── prettier-config/      # Shared Prettier config
+│   │   └── index.json
+│   │
+│   └── trpc/                 # Shared tRPC setup
+│       ├── src/
+│       │   ├── client/       # tRPC client
+│       │   └── server/       # tRPC server
+│       └── package.json
+│
+├── .editorconfig             # Editor configuration
+├── .prettierrc               # Prettier config reference
+├── .prettierignore           # Prettier ignore patterns
+├── turbo.json                # Turborepo pipeline config
+└── package.json              # Root workspace config
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters):
+## 🛠️ Getting Started
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
+### Prerequisites
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
+- **Node.js** >= 18
+- **pnpm** >= 9.0.0
 
-### Remote Caching
+### Installation
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+```bash
+# Install dependencies
+pnpm install
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-```
-cd my-turborepo
-
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
-
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
+# Build all packages
+pnpm build
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+### Environment Setup
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+Create `.env` files from examples:
 
-```
-# With [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
+```bash
+# Backend
+cp apps/backend/.env.example apps/backend/.env
 
-# Without [global `turbo`](https://turborepo.com/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
+# Mobile
+cp apps/mobile/.env.example apps/mobile/.env
 ```
 
-## Useful Links
+**Backend Environment Variables:**
 
-Learn more about the power of Turborepo:
+```env
+PORT=8080
+NODE_ENV=development
+```
 
-- [Tasks](https://turborepo.com/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.com/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.com/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.com/docs/reference/configuration)
-- [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+**Mobile Environment Variables:**
+
+```env
+EXPO_PUBLIC_TRPC_URL=http://localhost:8080/trpc
+```
+
+## 📜 Available Scripts
+
+### Root Level
+
+```bash
+# Development
+pnpm dev              # Start all apps in dev mode
+
+# Build
+pnpm build            # Build all apps and packages
+
+# Code Quality
+pnpm lint             # Lint all packages
+pnpm format           # Format code with Prettier
+pnpm typecheck        # Type check all packages
+
+# Testing
+pnpm test             # Run all tests
+pnpm test:e2e         # Run E2E tests
+
+# Documentation
+pnpm docs:generate    # Generate API documentation
+pnpm docs:serve       # Generate and serve documentation at http://localhost:8081
+
+# Cleanup
+pnpm clean            # Clean all build outputs and node_modules
+```
+
+### Backend (`apps/backend`)
+
+```bash
+cd apps/backend
+
+pnpm dev              # Start in watch mode
+pnpm build            # Build for production
+pnpm start:prod       # Run production build
+pnpm lint             # Lint and auto-fix
+pnpm format           # Format code
+pnpm typecheck        # Type check
+pnpm test             # Run unit tests
+pnpm test:e2e         # Run E2E tests
+pnpm test:cov         # Run tests with coverage
+```
+
+### Mobile (`apps/mobile`)
+
+```bash
+cd apps/mobile
+
+pnpm dev              # Start Expo dev server
+pnpm android          # Run on Android
+pnpm ios              # Run on iOS
+pnpm web              # Run on web
+pnpm lint             # Lint code
+pnpm format           # Format code
+pnpm typecheck        # Type check
+```
+
+## 🎨 Code Quality Tools
+
+### ESLint
+
+Professional ESLint configuration with:
+
+- ✅ **Import Ordering** - Automatic sorting of imports (builtin → external → internal → relative)
+- ✅ **TypeScript Rules** - Type-aware linting
+- ✅ **React Native Rules** - Platform-specific best practices
+- ✅ **NestJS Rules** - Decorator and DI pattern support
+
+Import order example:
+
+```typescript
+// 1. React (if applicable)
+import React from 'react';
+import { View } from 'react-native';
+
+// 2. External packages
+import { QueryClient } from '@tanstack/react-query';
+
+// 3. Internal packages
+import { trpc } from '@kata/trpc/client';
+
+// 4. Relative imports
+import { TodoList } from './TodoList';
+
+// 5. Types
+import type { Todo } from '../types';
+```
+
+### Prettier
+
+Consistent formatting with:
+
+- 100 character line width
+- Single quotes for strings
+- Trailing commas everywhere
+- 2 space indentation
+- LF line endings
+
+### TypeScript
+
+Strict type checking with:
+
+- `strict: true` mode
+- No implicit any
+- Strict null checks
+- Unused variable detection
+
+### EditorConfig
+
+Ensures consistent coding styles across different editors and IDEs:
+
+- UTF-8 encoding
+- LF line endings
+- 2 space indentation
+- Trim trailing whitespace
+
+## 🔧 Development Workflow
+
+1. **Start the backend:**
+
+   ```bash
+   cd apps/backend
+   pnpm dev
+   # Server runs on http://localhost:8080
+   ```
+
+2. **Start the mobile app:**
+
+   ```bash
+   cd apps/mobile
+   pnpm dev
+   # Choose platform: iOS, Android, or Web
+   ```
+
+3. **Type safety:**
+   - Changes to tRPC routers are immediately reflected in the client
+   - Full end-to-end type safety from backend to mobile
+
+4. **Code quality:**
+   ```bash
+   # Run before committing
+   pnpm lint       # Fix linting issues
+   pnpm format     # Format all files
+   pnpm typecheck  # Check types
+   pnpm test       # Run tests
+   ```
+
+## 🏗️ Architecture
+
+### tRPC Integration
+
+```typescript
+// Backend (apps/backend/src/todos/todo.router.ts)
+export const todoRouter = router({
+  list: publicProcedure.query(() => {
+    return todosService.findAll();
+  }),
+  create: publicProcedure.input(createTodoSchema).mutation(({ input }) => {
+    return todosService.create(input);
+  }),
+});
+
+// Mobile (apps/mobile/app/index.tsx)
+const { data: todos } = trpc.todos.list.useQuery();
+const createMutation = trpc.todos.create.useMutation();
+```
+
+### Shared Configuration
+
+All apps and packages share:
+
+- ESLint rules via `@kata/eslint-config`
+- TypeScript config via `@kata/typescript-config`
+- Prettier config via `@kata/prettier-config`
+
+This ensures consistent code style and quality across the entire codebase.
+
+## 📦 Package Management
+
+This monorepo uses pnpm workspaces for efficient package management:
+
+- Shared dependencies are hoisted to the root
+- Each app/package has its own `package.json`
+- Workspace protocol (`workspace:*`) for internal dependencies
+
+## 🚀 Deployment
+
+### Backend
+
+```bash
+cd apps/backend
+pnpm build
+pnpm start:prod
+```
+
+Outputs to `apps/backend/dist/`
+
+### Mobile
+
+```bash
+cd apps/mobile
+# For production builds, follow Expo's build guides
+eas build --platform android
+eas build --platform ios
+```
+
+## 📝 Adding New Features
+
+### Add a new tRPC endpoint:
+
+1. Create router in `apps/backend/src/`
+2. Register in `apps/backend/src/app.module.ts`
+3. Types automatically sync to mobile app
+
+### Add a new screen to mobile app:
+
+1. Create file in `apps/mobile/app/`
+2. Expo Router automatically handles routing
+3. Use tRPC hooks for data fetching
+
+## 🔧 Developer Experience
+
+### Git Hooks (Husky + lint-staged)
+
+Pre-commit hooks automatically enforce code quality:
+
+- **Automatic formatting**: Prettier runs on staged files
+- **Linting**: ESLint with auto-fix on TypeScript/JavaScript files
+- **Type checking**: TypeScript type checking on backend and mobile apps
+
+Hooks run only on staged files for optimal performance.
+
+### Environment Variable Validation
+
+Type-safe environment validation using Zod:
+
+**Backend** (`packages/env/backend.ts`):
+
+```typescript
+import { backendEnv } from '@kata/env/backend';
+
+console.log(backendEnv.PORT); // number (validated)
+console.log(backendEnv.NODE_ENV); // 'development' | 'production' | 'test'
+```
+
+**Mobile** (`packages/env/mobile.ts`):
+
+```typescript
+import { mobileEnv } from '@kata/env/mobile';
+
+console.log(mobileEnv.EXPO_PUBLIC_TRPC_URL); // string (validated URL)
+```
+
+Environment variables are validated at startup, failing fast with clear error messages.
+
+### Path Aliases
+
+Clean imports using TypeScript path aliases:
+
+**Backend**:
+
+```typescript
+import { formatDate } from '@/utils'; // vs ./src/utils
+import { APP_NAME } from '@/common'; // vs ./src/common
+import { TodosService } from '@/modules/todos'; // vs ./src/modules/todos
+```
+
+**Mobile**:
+
+```typescript
+import { useDebounce } from '@/hooks'; // vs ./hooks
+import { COLORS } from '@/constants'; // vs ./constants
+import { TodoList } from '@/components/todos'; // vs ./components/todos
+```
+
+### API Documentation
+
+Auto-generated API documentation using TypeDoc:
+
+```bash
+# Generate documentation
+pnpm docs:generate
+
+# Generate and serve at http://localhost:8081
+pnpm docs:serve
+```
+
+Documentation includes:
+
+- All exported APIs from packages
+- Backend module documentation
+- Type definitions and interfaces
+- Usage examples from JSDoc comments
+
+## 🤝 Contributing
+
+1. Follow the established code style (enforced by ESLint/Prettier and Git hooks)
+2. Write tests for new features
+3. Add JSDoc comments for public APIs (automatically documented)
+4. Use conventional commit messages
+5. Pre-commit hooks will automatically format and lint your code
+
+## 📄 License
+
+UNLICENSED - Private project
+
+---
+
+Built with ❤️ using modern TypeScript tooling

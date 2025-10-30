@@ -1,0 +1,31 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "packages/env/src/index.ts",
+    "packages/trpc/src/server/server.ts",
+    "packages/trpc/src/client/client.ts",
+    "apps/backend/src/main.ts",
+    "apps/backend/src/app.module.ts"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "name": "Kata Monorepo API Documentation",
+  "readme": "README.md",
+  "includeVersion": true,
+  "categorizeByGroup": true,
+  "categoryOrder": ["Backend", "Mobile", "Packages", "*"],
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "excludeExternals": true,
+  "excludeInternal": false,
+  "plugin": [],
+  "validation": {
+    "notExported": true,
+    "invalidLink": true,
+    "notDocumented": false
+  },
+  "skipErrorChecking": false,
+  "searchInComments": true,
+  "searchInDocuments": true,
+  "cleanOutputDir": true
+}

@@ -3,14 +3,26 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "clean": "turbo run clean && rm -rf node_modules",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "docs:generate": "typedoc",
+    "docs:serve": "pnpm docs:generate && npx http-server docs/api -p 8081 -o",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "lint": "turbo run lint",
+    "prepare": "husky",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
+    "eslint": "^9.38.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
+    "sort-package-json": "^3.4.0",
     "turbo": "^2.5.8",
+    "typedoc": "^0.28.14",
     "typescript": "5.9.2"
   },
   "packageManager": "pnpm@9.0.0",
