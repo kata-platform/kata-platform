@@ -8,14 +8,13 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     },
+    "format": {
+      "inputs": ["$TURBO_DEFAULT$", ".prettierrc*"],
+      "outputs": []
+    },
     "lint": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "eslint.config.*"],
-      "outputs": []
-    },
-    "check-types": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "tsconfig*.json"],
       "outputs": []
     },
     "typecheck": {

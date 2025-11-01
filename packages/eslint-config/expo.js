@@ -1,12 +1,9 @@
-import js from '@eslint/js';
-import eslintConfigPrettier from 'eslint-config-prettier';
-import tseslint from 'typescript-eslint';
-import pluginReactHooks from 'eslint-plugin-react-hooks';
-import pluginReact from 'eslint-plugin-react';
-// @ts-expect-error - no types available
-import pluginReactNative from 'eslint-plugin-react-native';
 // @ts-expect-error - no types available
 import importPlugin from 'eslint-plugin-import';
+import pluginReact from 'eslint-plugin-react';
+import pluginReactHooks from 'eslint-plugin-react-hooks';
+// @ts-expect-error - no types available
+import pluginReactNative from 'eslint-plugin-react-native';
 import globals from 'globals';
 import { config as baseConfig } from './base.js';
 
@@ -17,9 +14,6 @@ import { config as baseConfig } from './base.js';
  * */
 export const config = [
   ...baseConfig,
-  js.configs.recommended,
-  eslintConfigPrettier,
-  ...tseslint.configs.recommended,
   pluginReact.configs.flat.recommended,
   {
     languageOptions: {
@@ -84,18 +78,23 @@ export const config = [
           pathGroups: [
             {
               pattern: 'react',
-              group: 'builtin',
+              group: 'external',
               position: 'before',
             },
             {
               pattern: 'react-native',
-              group: 'builtin',
+              group: 'external',
               position: 'before',
             },
             {
               pattern: 'expo-*',
               group: 'external',
-              position: 'before',
+              position: 'after',
+            },
+            {
+              pattern: '@react-native-*/**',
+              group: 'external',
+              position: 'after',
             },
             {
               pattern: '@kata/**',
@@ -103,7 +102,7 @@ export const config = [
               position: 'before',
             },
           ],
-          pathGroupsExcludedImportTypes: ['builtin'],
+          pathGroupsExcludedImportTypes: ['react'],
           'newlines-between': 'always',
           alphabetize: {
             order: 'asc',

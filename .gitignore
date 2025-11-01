@@ -45,3 +45,6 @@ docs/api
 
 # Claude (local settings and cache)
 .claude
+
+# Editor directories
+.zed

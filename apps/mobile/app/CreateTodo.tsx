@@ -60,10 +60,10 @@ export default function CreateTodo() {
         placeholder="Description"
         multiline
         numberOfLines={3}
-        style={[styles.input, { height: 80 }]}
+        style={[styles.input, styles.textArea]}
       />
 
-      <View style={{ marginBottom: 12 }}>
+      <View style={styles.datePickerWrapper}>
         <Button
           title={dueDate ? dueDate.toDateString() : 'Pick due date'}
           onPress={() => setShowDatePicker(true)}
@@ -132,6 +132,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#d1d5db',
     borderRadius: 6,
+    marginBottom: 12,
+  },
+  textArea: {
+    height: 80,
+  },
+  datePickerWrapper: {
     marginBottom: 12,
   },
   pickerWrapper: {

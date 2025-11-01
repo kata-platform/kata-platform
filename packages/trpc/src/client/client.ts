@@ -1,6 +1,7 @@
-import { createTRPCReact, CreateTRPCReact, httpBatchLink } from '@trpc/react-query';
-import { AppRouter } from '@kata/trpc/router';
 import { QueryClient } from '@tanstack/react-query';
+import { type CreateTRPCReact, createTRPCReact, httpBatchLink } from '@trpc/react-query';
+
+import type { AppRouter } from '@kata/trpc/router';
 
 export const trpc: CreateTRPCReact<AppRouter, object> = createTRPCReact<AppRouter, object>();
 

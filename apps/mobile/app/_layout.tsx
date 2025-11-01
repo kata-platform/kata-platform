@@ -1,8 +1,8 @@
+import 'react-native-reanimated';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import 'react-native-reanimated';
 
 import { mobileEnv } from '@kata/env/mobile';
 import TrpcProvider from '@kata/trpc/TrpcProvider';

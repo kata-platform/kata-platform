@@ -7,5 +7,5 @@
  * @packageDocumentation
  */
 
-export { backendEnv, type BackendEnv } from './backend';
-export { mobileEnv, type MobileEnv } from './mobile';
+export { type BackendEnv, backendEnv } from './backend';
+export { type MobileEnv, mobileEnv } from './mobile';

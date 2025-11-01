@@ -17,4 +17,8 @@ async function bootstrap() {
   console.log(`🚀 Server is running on http://localhost:${backendEnv.PORT}`);
   console.log(`📦 Environment: ${backendEnv.NODE_ENV}`);
 }
-bootstrap();
+
+bootstrap().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

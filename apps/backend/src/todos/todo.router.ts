@@ -1,8 +1,10 @@
 import { Input, Mutation, Query, Router } from 'nestjs-trpc';
 import { z } from 'zod';
 
-import { CreateTodoInput, createTodoSchema, todoSchema } from './todo.schema';
+import { createTodoSchema, todoSchema } from './todo.schema';
 import { TodosService } from './todos.service';
+
+import type { CreateTodoInput } from './todo.schema';
 
 @Router({ alias: 'todo' })
 export class TodoRouter {
